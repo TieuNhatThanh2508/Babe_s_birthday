@@ -1,0 +1,12 @@
+---
+description:
+- Always use TypeScript.
+- Default styling with TailwindCSS.
+- Components must be placed in the /components directory.
+- API routes must be placed in /src/app/api.
+- Apply code splitting and lazy loading when necessary.
+- Each code file must not exceed 300 lines.
+- All parameters must be defined in config files.
+globs:
+alwaysApply: true
+---

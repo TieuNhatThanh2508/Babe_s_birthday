@@ -1,0 +1,300 @@
+/* Login Page Styles */
+.login-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e0f2fe 0%, #93c5fd 50%, #3b82f6 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ocean-background {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 65%, #e0f2fe 65%, #93c5fd 82.5%, #3b82f6 100%);
+}
+
+
+
+/* Bubble Animation */
+.bubble {
+  position: absolute;
+  bottom: -80px;
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.3));
+  contain: layout style paint;
+  will-change: transform, opacity;
+}
+
+.bubble.visible {
+  animation: bubbleRise 6s ease-in-out infinite;
+}
+
+@keyframes bubbleRise {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  15% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* Fish Styles */
+.fish {
+  position: absolute;
+  z-index: 4;
+  cursor: grab;
+  user-select: none;
+  will-change: transform, left, top;
+  overflow: visible;
+  backface-visibility: hidden;
+  transition: transform 0.1s ease-out;
+  pointer-events: auto;
+}
+
+.fish:hover {
+  transform: scale(1.1);
+}
+
+/* Removed dragging styles - using HTML5 drag & drop instead */
+
+.fish.flashing {
+  animation: flashRed 0.5s ease-in-out;
+}
+
+.fish.rotated {
+  transform: rotate(90deg);
+}
+
+@keyframes flashRed {
+  0%, 100% { filter: none; }
+  25% { filter: hue-rotate(0deg) saturate(3) brightness(2); }
+  50% { filter: hue-rotate(0deg) saturate(2) brightness(1.5); }
+  75% { filter: hue-rotate(0deg) saturate(3) brightness(2); }
+}
+
+.fish-label {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  z-index: 5;
+  pointer-events: none;
+  max-width: 150px;
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Question Form */
+.question-form-container {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.question-form {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  min-width: 500px;
+  text-align: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-form.correct {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  animation: correctPulse 2s ease-in-out;
+}
+
+.question-form.incorrect {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: incorrectShake 0.5s ease-in-out;
+}
+
+.question-form.exiting {
+  transform: translateY(100vh) !important;
+  transition: transform 5s ease-in-out !important;
+}
+
+.question-form.drag-over {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+  box-shadow: 0 25px 50px rgba(59, 130, 246, 0.2) !important;
+}
+
+@keyframes correctPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Removed formSink animation - was causing transform conflicts */
+
+@keyframes incorrectShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.question-header h2 {
+  margin: 0 0 30px 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.question-content {
+  margin: 20px 0;
+}
+
+.question-text {
+  font-size: 32px;
+  line-height: 1.5;
+  color: #333;
+  font-weight: 300;
+}
+
+.question-text .name {
+  color: #666;
+  font-weight: 500;
+}
+
+.question-text .verb {
+  color: #f97316;
+  font-weight: 600;
+}
+
+.question-text .noun {
+  color: #f97316;
+  font-weight: 600;
+}
+
+.question-text .blank {
+  display: inline-block;
+  min-width: 200px;
+  height: 50px;
+  border-bottom: 3px solid #f97316;
+  margin: 0 10px;
+  color: #333;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 115, 22, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.question-text .blank:hover {
+  background: rgba(249, 115, 22, 0.2);
+  transform: scale(1.02);
+}
+
+.fade-in-text {
+  animation: fadeInText 1s ease-in-out;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+@keyframes fadeInText {
+  0% { 
+    opacity: 0; 
+    transform: translateY(10px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* Success/Error Messages */
+.success-message, .error-message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.success-message {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.success-text, .error-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.success-subtext, .error-subtext {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Login Transition */
+.login-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #e0f2fe 0%, #93c5fd 50%, #3b82f6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.transition-text {
+  color: white;
+  font-size: 28px;
+  font-weight: 300;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
